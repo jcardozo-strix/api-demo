@@ -16,3 +16,11 @@ jobs:
     with:
       image_name: api-demo
       node_version: "20"
+
+  despliegue-simulado:
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Iniciar despliegue
+        run: echo "Iniciando despliegue hacia Producción"
