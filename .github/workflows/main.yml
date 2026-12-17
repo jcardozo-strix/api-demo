@@ -8,7 +8,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  unit-test:
+    permissions:
+      contents: read
+      actions: write
+    uses: jcardozo-strix/ci-central/.github/workflows/node.test.yml@main
+    with:
+      node_version: "20"
+      unit_test: "test/unit/*.test.js"
+
   ci:
+    needs: unit-test
     permissions:
       contents: read
       packages: write
